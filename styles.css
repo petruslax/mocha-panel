@@ -62,31 +62,33 @@
 .mocha-panel {
   background-color: var(--mocha-mantle);
   border-bottom: 1px solid var(--mocha-surface0);
-  padding: 0 6px;
+  padding: 0 5px;
 }
 
 .mocha-panel .icon {
   font-family: var(--font-icons);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: normal;
-  padding: 0 5px 0 0;
+  padding: 0 4px 0 0;
 }
 
 .mocha-panel .label {
+  /* Keep compact text scoped to the bar so menus retain their reading size. */
+  font-size: 11px;
   padding: 0 1px;
   font-weight: 500;
 }
 
 .mocha-panel .widget {
   padding: 0;
-  margin: 5px 3px;
+  margin: 4px 2px;
 }
 
 .mocha-panel .widget-container {
   background-color: var(--mocha-base);
   border: 1px solid var(--mocha-surface0);
-  border-radius: 9px;
-  padding: 0 9px;
+  border-radius: 8px;
+  padding: 0 7px;
 }
 
 .mocha-panel .widget-container:hover {
@@ -121,6 +123,42 @@
 .memory-widget .icon,
 .memory-widget .label {
   color: var(--mocha-mauve);
+}
+
+/***---------------------------------      Systray Widget    ----------------------------------***/
+.mocha-panel .systray .widget-container {
+  padding: 0 3px;
+}
+
+.systray .widget-container:hover {
+  border-color: var(--mocha-lavender);
+}
+
+.systray .unpinned-visibility-btn,
+.systray .button {
+  background-color: transparent;
+  border: none;
+  border-radius: 5px;
+  padding: 2px 4px;
+}
+
+.systray .unpinned-visibility-btn {
+  font-family: var(--font-icons);
+  font-size: 12px;
+  color: var(--mocha-lavender);
+  min-width: 14px;
+  min-height: 18px;
+}
+
+.systray .unpinned-visibility-btn:hover,
+.systray .unpinned-visibility-btn:checked,
+.systray .button:hover {
+  background-color: var(--mocha-surface1);
+}
+
+.systray .pinned-container.drop-target {
+  background-color: var(--mocha-surface1);
+  border-radius: 5px;
 }
 
 /***---------------------------------      Pomodoro Widget   ----------------------------------***/
@@ -239,8 +277,8 @@
 .battery-widget .label {
   background-color: var(--mocha-base);
   border: 1px solid var(--mocha-surface0);
-  border-radius: 9px;
-  padding: 0 9px;
+  border-radius: 8px;
+  padding: 0 7px;
 }
 
 .battery-widget .label:hover {
@@ -285,7 +323,7 @@
 
 /***---------------------------------      Clock Widget      ----------------------------------***/
 .clock-widget .widget-container {
-  padding: 0 11px;
+  padding: 0 9px;
 }
 
 .clock-widget .widget-container:hover {
@@ -318,6 +356,30 @@
 /* -------------------------------------------------------------------------- */
 /* 5. Menus                                                                   */
 /* -------------------------------------------------------------------------- */
+
+/***----------------------------      Systray Popup           ---------------------------------***/
+.systray-popup {
+  background-color: var(--mocha-base);
+  border: 1px solid var(--mocha-surface1);
+  border-radius: 8px;
+  padding: 5px;
+}
+
+.systray-popup .button {
+  background-color: transparent;
+  border: none;
+  border-radius: 6px;
+  padding: 7px;
+}
+
+.systray-popup .button:hover {
+  background-color: var(--mocha-surface0);
+}
+
+.systray .button.drag-over,
+.systray-popup .button.drag-over {
+  background-color: var(--mocha-surface2);
+}
 
 /***----------------------------      Productivity Menus      ---------------------------------***/
 .pomodoro-menu,

@@ -11,14 +11,14 @@ bars:
       position: "top"
     dimensions:
       width: "100%"
-      height: 40
+      height: 36
     window_flags:
       auto_hide: false
       always_on_top: false
       windows_app_bar: true
       hide_on_maximized: false
     widgets:
-      left: ["cpu", "memory"]
+      left: ["cpu", "memory", "systray"]
       center: ["clock", "pomodoro", "todo", "notes"]
       right: ["wifi", "bluetooth", "audio", "battery", "power"]
 
@@ -43,6 +43,18 @@ widgets:
       callbacks:
         on_left: "toggle_label"
 
+  systray:
+    type: "yasb.systray.SystrayWidget"
+    options:
+      label_collapsed: "\uf078"
+      label_expanded: "\uf077"
+      show_unpinned: true
+      show_unpinned_button: true
+      show_in_popup: true
+      popup:
+        blur: false
+        alignment: "left"
+
   pomodoro:
     type: "yasb.pomodoro.PomodoroWidget"
     options:
@@ -65,8 +77,8 @@ widgets:
   todo:
     type: "yasb.todo.TodoWidget"
     options:
-      label: "<span>\uf0ae</span>Tasks"
-      label_alt: "<span>\uf0ae</span>Tasks {count}/{completed}"
+      label: "<span>\uf0ae</span>Tasks {count}"
+      label_alt: "<span>\uf0ae</span>Tasks"
       callbacks:
         on_left: "toggle_menu"
         on_right: "toggle_label"
