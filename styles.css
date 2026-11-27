@@ -100,6 +100,153 @@
 /* 4. Widgets                                                                 */
 /* -------------------------------------------------------------------------- */
 
+/* Media player */
+.media-lite-widget .title {
+  color: var(--mocha-lavender);
+  font-weight: 600;
+  padding-left: 4px;
+}
+
+.media-lite-menu {
+  min-width: 312px;
+  max-width: 312px;
+  border-radius: 12px;
+  background-color: var(--mocha-base);
+}
+
+.media-lite-menu .header {
+  padding: 16px 18px 0;
+}
+
+.media-lite-menu .controls {
+  padding: 10px 18px 16px;
+}
+
+.media-lite-menu .title {
+  color: var(--mocha-text);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.media-lite-menu .artist,
+.media-lite-menu .playback-time {
+  color: var(--mocha-subtext1);
+}
+
+.media-lite-menu .artist {
+  margin: 3px 0 8px;
+}
+
+.media-lite-menu .playback-time {
+  font-size: 11px;
+  color: var(--mocha-subtext0);
+}
+
+.media-lite-menu .progress-slider {
+  min-height: 20px;
+}
+
+.media-lite-menu .progress-slider::handle:horizontal {
+  width: 14px;
+  margin: -5px 0;
+  border-radius: 7px;
+  background-color: var(--mocha-lavender);
+}
+
+.media-lite-menu .progress-slider::handle:horizontal:hover {
+  background-color: var(--mocha-rosewater);
+}
+
+.media-lite-menu .progress-slider::handle:horizontal:disabled {
+  background-color: var(--mocha-overlay0);
+}
+
+.media-lite-menu .progress-slider::groove:horizontal {
+  background-color: var(--mocha-surface1);
+  height: 4px;
+  border-radius: 2px;
+}
+
+.media-lite-menu .progress-slider::sub-page:horizontal {
+  background-color: var(--mocha-lavender);
+  border-radius: 2px;
+}
+
+.media-lite-menu .btn,
+.media-lite-menu .volume-button {
+  font-family: var(--font-fluent-icons);
+  font-size: 16px;
+  color: var(--mocha-text);
+  background-color: transparent;
+  border: none;
+  min-width: 32px;
+  min-height: 32px;
+  border-radius: 16px;
+}
+
+.media-lite-menu .btn {
+  margin: 0 3px;
+}
+
+.media-lite-menu .btn:hover,
+.media-lite-menu .volume-button:hover {
+  background-color: var(--mocha-surface1);
+}
+
+.media-lite-menu .btn.play {
+  min-width: 40px;
+  min-height: 40px;
+  border-radius: 20px;
+  background-color: var(--mocha-lavender);
+  color: var(--mocha-crust);
+  font-size: 18px;
+}
+
+.media-lite-menu .btn.play:hover {
+  background-color: var(--mocha-rosewater);
+}
+
+.media-lite-menu .btn.shuffle.active,
+.media-lite-menu .btn.repeat.active {
+  color: var(--mocha-lavender);
+}
+
+.media-lite-menu .volume-button.muted {
+  color: var(--mocha-red);
+}
+
+.media-lite-menu .btn.disabled,
+.media-lite-menu .btn.disabled:hover,
+.media-lite-menu .volume-button.unavailable {
+  color: var(--mocha-overlay0);
+  background-color: transparent;
+}
+
+.audio-visualizer-widget .audio-visualizer-canvas {
+  -qproperty-fillbrush: var(--mocha-lavender);
+}
+
+.panel-group .container {
+  background-color: var(--mocha-base);
+  border: 1px solid var(--mocha-surface0);
+  border-radius: 8px;
+  padding: 0 2px;
+}
+
+.mocha-panel .panel-group .widget {
+  margin: 0;
+}
+
+.mocha-panel .panel-group .widget-container,
+.mocha-panel .panel-group .battery-widget .label {
+  background-color: transparent;
+  border: none;
+}
+
+.mocha-panel .panel-group .widget-container:hover {
+  background-color: var(--mocha-surface0);
+}
+
 .cpu-widget .label,
 .memory-widget .label {
   min-width: 20px;
@@ -263,6 +410,25 @@
 }
 
 .volume-widget .icon.muted {
+  color: var(--mocha-red);
+}
+
+.microphone-widget .icon {
+  color: var(--mocha-teal);
+  padding: 0;
+}
+
+.microphone-widget .icon.muted {
+  color: var(--mocha-overlay1);
+}
+
+.mocha-panel .microphone-activity .widget-container {
+  padding: 0 2px;
+}
+
+.microphone-activity .icon {
+  font-size: 8px;
+  padding: 0;
   color: var(--mocha-red);
 }
 
@@ -803,13 +969,15 @@
 }
 
 /***---------------------------------      Audio Menu        ----------------------------------***/
-.audio-menu {
+.audio-menu,
+.microphone-menu {
   background-color: var(--mocha-base);
   min-width: 330px;
   padding: 10px;
 }
 
-.audio-menu .audio-container .device {
+.audio-menu .audio-container .device,
+.microphone-menu .microphone-container .device {
   background-color: transparent;
   color: var(--mocha-text);
   border: 1px solid transparent;
@@ -818,32 +986,38 @@
   margin: 2px 0;
 }
 
-.audio-menu .audio-container .device:hover {
+.audio-menu .audio-container .device:hover,
+.microphone-menu .microphone-container .device:hover {
   background-color: var(--mocha-surface1);
 }
 
-.audio-menu .audio-container .device.selected {
+.audio-menu .audio-container .device.selected,
+.microphone-menu .microphone-container .device.selected {
   background-color: var(--mocha-surface1);
   border-color: var(--mocha-yellow);
 }
 
-.audio-menu .volume-slider {
+.audio-menu .volume-slider,
+.microphone-menu .volume-slider {
   min-height: 24px;
   border: none;
 }
 
-.audio-menu .volume-slider::groove:horizontal {
+.audio-menu .volume-slider::groove:horizontal,
+.microphone-menu .volume-slider::groove:horizontal {
   height: 4px;
   background-color: var(--mocha-surface1);
   border-radius: 2px;
 }
 
-.audio-menu .volume-slider::sub-page:horizontal {
+.audio-menu .volume-slider::sub-page:horizontal,
+.microphone-menu .volume-slider::sub-page:horizontal {
   background-color: var(--mocha-yellow);
   border-radius: 2px;
 }
 
-.audio-menu .volume-slider::handle:horizontal {
+.audio-menu .volume-slider::handle:horizontal,
+.microphone-menu .volume-slider::handle:horizontal {
   background-color: var(--mocha-yellow);
   border: 3px solid var(--mocha-base);
   width: 10px;

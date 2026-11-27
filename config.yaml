@@ -18,11 +18,67 @@ bars:
       windows_app_bar: true
       hide_on_maximized: false
     widgets:
-      left: ["cpu", "memory", "systray"]
-      center: ["clock", "pomodoro", "todo", "notes"]
-      right: ["wifi", "bluetooth", "audio", "battery", "power"]
+      left: ["power", "productivity", "media"]
+      center: ["clock"]
+      right: ["metrics", "controls"]
 
 widgets:
+  media:
+    type: "yasb.grouper.GrouperWidget"
+    options:
+      class_name: "panel-group"
+      hide_empty: true
+      widgets: ["player", "visualizer"]
+
+  productivity:
+    type: "yasb.grouper.GrouperWidget"
+    options:
+      class_name: "panel-group"
+      widgets: ["pomodoro", "notes"]
+
+  metrics:
+    type: "yasb.grouper.GrouperWidget"
+    options:
+      class_name: "panel-group"
+      widgets: ["cpu", "memory"]
+
+  controls:
+    type: "yasb.grouper.GrouperWidget"
+    options:
+      class_name: "panel-group"
+      widgets: ["systray", "wifi", "bluetooth", "microphone", "microphone_activity", "audio", "battery"]
+
+  player:
+    type: "yasb.media_lite.MediaWidget"
+    options:
+      image_size: 18
+      thumbnail_corner_radius: 4
+      show_artist: false
+      max_label_size: 22
+      callbacks:
+        on_left: "toggle_media_menu"
+      media_menu:
+        artwork_background: true
+        artwork_dim: 0.72
+        icons:
+          volume: "\ue767"
+          mute: "\ue74f"
+        image_size: 144
+        alignment: "left"
+        border_color: "#45475a"
+      tooltip: false
+
+  visualizer:
+    type: "yasb.audio_visualizer.AudioVisualizerWidget"
+    options:
+      style: "bars"
+      height: 14
+      hide_idle: true
+      bars:
+        count: 12
+        width: 2
+        gap: 2
+
   cpu:
     type: "yasb.cpu.CpuWidget"
     options:
@@ -160,8 +216,36 @@ widgets:
       mute_text: ""
       icons: ["\ueee8", "\uf026", "\uf027", "\uefcf", "\uf028"]
       callbacks:
-        on_right: "toggle_mute"
+        on_left: "toggle_mute"
+        on_right: "toggle_volume_menu"
       tooltip: false
+
+  microphone:
+    type: "yasb.microphone.MicrophoneWidget"
+    options:
+      label: "<span>{icon}</span>"
+      callbacks:
+        on_left: "toggle_mute"
+        on_right: "toggle_mic_menu"
+      tooltip: false
+
+  microphone_activity:
+    type: "yasb.custom.CustomWidget"
+    options:
+      class_name: "microphone-activity"
+      label: "<span>\u25cf</span>"
+      tooltip: false
+      exec_options:
+        # Windows leaves the stop timestamp at zero while capture is active.
+        run_cmd: >-
+          powershell.exe -NoProfile -NonInteractive -Command
+          "Get-ChildItem 'HKCU:\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\microphone' -Recurse -ErrorAction SilentlyContinue |
+          Get-ItemProperty -ErrorAction SilentlyContinue |
+          Where-Object { $_.LastUsedTimeStart -gt 0 -and $_.LastUsedTimeStop -eq 0 } |
+          Select-Object -First 1 -ExpandProperty LastUsedTimeStart"
+        run_interval: 5000
+        return_format: "string"
+        hide_empty: true
 
   battery:
     type: "yasb.battery.BatteryWidget"
